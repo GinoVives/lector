@@ -63,6 +63,7 @@ async function advertenciasDeFirma(xml: string) {
 export async function leerDocumento(xml: string): Promise<Documento> {
   const dd = elemento(aplanar(xml), 'DD').completo
   const caf = elemento(dd, 'CAF').completo
+  const da = elemento(dd, 'DA').completo // lo único del CAF que firma el SII
   const datos = dd.replace(caf, () => '') // RE y TD se repiten dentro del CAF
 
   const emisor = obligatorio(datos, 'RE')
@@ -75,7 +76,7 @@ export async function leerDocumento(xml: string): Promise<Documento> {
   const total = obligatorio(datos, 'MNT')
   const fecha = fechaVisible(obligatorio(datos, 'FE'))
   const compartidos = [
-    campo('Emisor', opcional(caf, 'RS')),
+    campo('Emisor', opcional(da, 'RS')),
     campo('RUT', emisor, rutVisible(emisor)),
     ...(conReceptor
       ? [campo('Receptor', opcional(datos, 'RSR')), campo('RUT receptor', receptor, rutVisible(receptor))]
@@ -87,12 +88,12 @@ export async function leerDocumento(xml: string): Promise<Documento> {
   const hora = opcional(datos, 'TSTED')
 
   const enRango =
-    /^\d+$/.test(folio) && Number(folio) >= Number(opcional(caf, 'D')) && Number(folio) <= Number(opcional(caf, 'H'))
+    /^\d+$/.test(folio) && Number(folio) >= Number(opcional(da, 'D')) && Number(folio) <= Number(opcional(da, 'H'))
   const advertencias = [
     !rutValido(emisor) && 'El RUT del emisor no es válido',
     conReceptor && !rutValido(receptor) && 'El RUT del receptor no es válido',
     !enRango && 'El folio está fuera del rango autorizado',
-    (opcional(caf, 'RE') !== emisor || opcional(caf, 'TD') !== tipo) && 'El CAF es de otro emisor o tipo de documento',
+    (opcional(da, 'RE') !== emisor || opcional(da, 'TD') !== tipo) && 'El CAF es de otro emisor o tipo de documento',
     ...(await advertenciasDeFirma(xml)),
   ].filter((a) => a !== false)
 

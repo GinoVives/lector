@@ -34,6 +34,17 @@ test('advierte monto, folio, tipo y RUT alterados', async () => {
   assert.match(await con('<E>Aw==', '<E>%%'), /No se pudo verificar/)
 })
 
+test('ignora datos del CAF que el SII no firmó', async () => {
+  const falso = '<RE>11111111-1</RE><RS>EMPRESA VICTIMA</RS><TD>33</TD><D>1</D><H>999999</H>'
+  const { texto, advertencias } = await leerDocumento(
+    EJEMPLO_SII.replace('<RE>97975000-5', '<RE>11111111-1')
+      .replace('<F>60', '<F>99999')
+      .replace('<CAF version="1.0">', `$&${falso}`),
+  )
+  assert.doesNotMatch(texto, /VICTIMA/)
+  assert.match(advertencias.join('|'), /fuera del rango.*otro emisor/)
+})
+
 test('ñ, entidades y saltos de línea dentro de un valor', async () => {
   const { texto } = await leerDocumento(
     EJEMPLO_SII.replace('EMPRESA  LTDA', 'Ñandú &amp;lt; Cía').replace('Parlantes', 'Pan\nTotal: $1'),

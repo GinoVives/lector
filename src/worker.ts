@@ -1,10 +1,13 @@
 import { prepareZXingModule, readBarcodes, type ReaderOptions } from 'zxing-wasm/reader'
 import wasmUrl from 'zxing-wasm/reader/zxing_reader.wasm?url'
 
-export type Lectura = { bytes: Uint8Array | null }
+export type Lectura = { bytes: Uint8Array | null; sinLector?: boolean }
 
 // Sin locateFile, la librería descarga el .wasm desde un CDN.
-prepareZXingModule({ overrides: { locateFile: () => new URL(wasmUrl, import.meta.url).href } })
+const modulo = prepareZXingModule({
+  overrides: { locateFile: () => new URL(wasmUrl, import.meta.url).href },
+  fireImmediately: true,
+})
 
 async function aPixeles(archivo: Blob) {
   const mapa = await createImageBitmap(archivo)
@@ -21,6 +24,13 @@ const intentos: ((a: Blob) => ReturnType<typeof readBarcodes>)[] = [
 ]
 
 onmessage = async ({ data }: MessageEvent<Blob>) => {
+  try {
+    await modulo
+  } catch {
+    // La librería recuerda la falla: solo recargar la página vuelve a descargar el lector.
+    postMessage({ bytes: null, sinLector: true } satisfies Lectura)
+    return
+  }
   let bytes: Lectura['bytes'] = null
   for (const leer of intentos) {
     try {

@@ -58,9 +58,12 @@ function fallar(mensaje: string) {
   $('consejos').hidden = false
 }
 
+const sinLector = () => ($('estado').textContent = 'El lector no pudo iniciarse. Recarga la página.')
+
 worker.onmessage = async ({ data }: MessageEvent<Lectura>) => {
   try {
-    if (data.bytes) mostrar(await leerDocumento(aLatin1(data.bytes)))
+    if (data.sinLector) sinLector()
+    else if (data.bytes) mostrar(await leerDocumento(aLatin1(data.bytes)))
     else fallar('No pude leer un timbre en esta imagen.')
   } catch {
     fallar('Leí un código, pero no es un timbre del SII.')
@@ -68,7 +71,7 @@ worker.onmessage = async ({ data }: MessageEvent<Lectura>) => {
   for (const e of entradas) e.disabled = false
 }
 worker.onerror = () => {
-  fallar('El lector no pudo iniciarse. Recarga la página.')
+  sinLector()
   for (const e of entradas) e.disabled = false
 }
 
