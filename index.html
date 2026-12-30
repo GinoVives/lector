@@ -4,10 +4,12 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lector de timbre</title>
+    <title>Lector SII</title>
+    <link rel="icon" href="/icono.svg" />
+    <link rel="apple-touch-icon" href="/icono-180.png" />
     <link rel="stylesheet" href="/src/estilo.css" />
   </head>
   <body>
@@ -18,7 +20,7 @@
       <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.6 6.8-4M8.6 13.4l6.8 4" /></symbol>
     </svg>
     <main>
-      <h1>Lector de timbre</h1>
+      <h1>Lector SII</h1>
       <div class="fila">
         <label class="boton"><input type="file" accept="image/*" capture="environment" /><svg aria-hidden="true"><use href="#i-camara" /></svg>Tomar foto</label>
         <label class="boton"><input type="file" accept="image/*" /><svg aria-hidden="true"><use href="#i-imagen" /></svg>Elegir imagen</label>
