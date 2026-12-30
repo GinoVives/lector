@@ -1,0 +1,19 @@
+{
+  "name": "lector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "telefono": "sh scripts/telefono.sh",
+    "test": "node --test",
+    "typecheck": "tsc",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "zxing-wasm": "3.1.9"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
