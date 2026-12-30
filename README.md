@@ -1,5 +1,7 @@
 # Lector SII
 
+**Abrir la app: <https://ginovives.github.io/lector/>**
+
 App web que lee el timbre electrónico (PDF417) de facturas y boletas chilenas con la cámara del teléfono, muestra sus datos y permite copiarlos o compartirlos, por ejemplo por WhatsApp.
 
 Todo ocurre en el teléfono: la foto y los datos no se suben ni se guardan. Es un proyecto independiente, sin relación con el SII.
@@ -60,17 +62,9 @@ El vocabulario está en [CONTEXT.md](CONTEXT.md) y las convenciones de trabajo e
 
 ## Publicación
 
-El destino definitivo es GitHub Pages: <https://ginovives.github.io/lector/>. El workflow [`sitio`](.github/workflows/sitio.yml) verifica cada PR, y cada merge a `master` publica.
+La app está en GitHub Pages: <https://ginovives.github.io/lector/>. El workflow [`sitio`](.github/workflows/sitio.yml) verifica cada PR, y cada merge a `master` publica.
 
-### Estado al 30-12-2026
-
-Pages está activado, pero todavía no publica: los jobs de GitHub Actions de la cuenta quedan en cola sin máquina asignada, también en otros repos. No es la cuota. Cuando la cola se destrabe, el job pendiente publica solo.
-
-Mientras tanto hay una copia temporal en Netlify: <https://willowy-rugelach-ddd1ed.netlify.app/>.
-
-- **No se actualiza sola.** Para actualizarla, corre `npm run build` y sube la carpeta `dist` completa en la sección Deploys del sitio.
-- **Se creó con [Netlify Drop](https://app.netlify.com/drop),** que la publicó con clave. La clave impide instalar la app, porque Chrome pide el manifest sin enviarla. Hubo que reclamar el sitio con una cuenta (sirve el inicio de sesión con Google) y quitarla.
-- **Al pasar a Pages,** borra la app instalada desde Netlify e instala la definitiva. No se pierde nada, porque la app no guarda datos.
+Si algún día se publica en otro hosting, no le pongas clave: Chrome pide el manifest sin enviarla y no deja instalar la app.
 
 ## Pendiente
 
